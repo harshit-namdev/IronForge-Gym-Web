@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gym-black: #050505;
+  --gym-red: #FF2E2E;
+  --gym-lime: #D9FF00;
+}
+
+body {
+  background-color: var(--gym-black);
+  color: white;
+  overflow-x: hidden;
+  cursor: none;
+  /* Custom cursor */
+}
+
+/* Custom Scrollbar for non-lenis browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gym-red);
+}
+
+.char {
+  display: inline-block;
+  /* Required for transform animations on characters */
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* transform: translate(-50%, -50%);  <-- GSAP handles this via xPercent/yPercent now */
+  z-index: 10000;
+  /* Increased z-index */
+  pointer-events: none;
+  opacity: 1;
+  /* Always visible */
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--gym-red);
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Clip Paths */
+.clip-polygon {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  /* Hidden */
+}
+
+/* Performance Optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+#hero-bg,
+#marquee-inner,
+.service-card,
+.gallery-item img {
+  will-change: transform;
+}

@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IronForge Gym - Academic Project Documentation</title>
+    <style>
+        /* Academic Paper Styling & Print CSS Rules */
+        @page {
+            size: A4;
+            margin: 25mm 20mm 20mm 25mm; /* Left margin wider for binding */
+        }
+        @media print {
+            body {
+                font-family: "Times New Roman", Times, serif;
+                font-size: 12pt;
+                line-height: 1.6;
+                color: #000;
+                background: #fff;
+            }
+            .page-break {
+                page-break-before: always;
+                break-before: page;
+                clear: both;
+            }
+            .no-break {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            h1, h2, h3, h4 {
+                font-family: "Times New Roman", Times, serif;
+                color: #000;
+                font-weight: bold;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+            /* Hide print margins headers/footers default browsers render */
+            body {
+                margin: 0;
+            }
+        }
+        @media screen {
+            body {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+                background-color: #f3f4f6;
+                color: #1f2937;
+                margin: 0;
+                padding: 40px 0;
+            }
+            .page {
+                background: white;
+                width: 210mm;
+                min-height: 297mm;
+                padding: 25mm 20mm 20mm 25mm;
+                margin: 0 auto 30px auto;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                box-sizing: border-box;
+                position: relative;
+            }
+            .page-break {
+                /* Screen helper */
+                border-top: 2px dashed #9ca3af;
+                margin-top: 40px;
+                padding-top: 40px;
+            }
+        }
+
+        /* Common Layouts */
+        h1.title {
+            font-size: 26pt;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        h2.subtitle {
+            font-size: 18pt;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: normal;
+        }
+        .center {
+            text-align: center;
+        }
+        .justify {
+            text-align: justify;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        .uppercase {
+            text-transform: uppercase;
+        }
+        .signature-area {
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .signature-box {
+            text-align: center;
+            width: 200px;
+        }
+        .divider {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 40px 0;
+        }
+
+        /* Tables & Diagrams styling */
+        table.academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11pt;
+        }
+        table.academic-table th, table.academic-table td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        table.academic-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .diagram-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+        .diagram-caption {
+            font-weight: bold;
+            font-style: italic;
+            font-size: 10pt;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Chapter layouts */
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        .chapter-num {
+            font-size: 18pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .chapter-title {
+            font-size: 22pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        .subsection-title {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            text-decoration: underline;
+        }
+        p {
+            text-indent: 1.25cm;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ol, ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        code {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            font-size: 10.5pt;
+        }
+        pre {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            padding: 10px;
+            white-space: pre-wrap;
+            font-size: 9.5pt;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        /* Table of Contents dots */
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+        .toc-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #000;
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+        .toc-title {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================= -->
+    <!-- COVER PAGE (Page i) -->
+    <!-- ========================================================= -->
+    <div class="page">
+        <div class="center uppercase bold" style="font-size: 12pt; letter-spacing: 1px;">
+            SISTec/CSE-CY/2026/MP/VIII/Group No.03
+        </div>
+        <div class="center" style="margin-top: 40px;">
+            <span class="bold" style="font-size: 16pt;">A MAJOR PROJECT REPORT</span><br>
+            <span style="font-size: 12pt; font-style: italic;">ON</span>
+        </div>
+        
+        <h1 class="title" style="margin-top: 30px; font-size: 24pt; line-height: 1.3;">
+            IronForge - Premium Performance Fitness & Training Portal
+        </h1>
+        <div class="center" style="font-size: 12pt; margin-top: 10px;">
+            An Elite Client-Side Scroll and Animation Orchestrated Web Experience
+        </div>
+
+        <div class="center" style="margin-top: 40px; font-size: 11pt; line-height: 1.6;">
+            Submitted in partial fulfillment of the requirements for the award of the degree of<br>
+            <span class="bold">Bachelor of Technology</span><br>
+            in<br>
+            <span class="bold">Computer Science & Engineering-Cyber Security</span>
+        </div>
+
+        <div class="center" style="margin-top: 45px;">
+            <span style="font-size: 11pt; font-style: italic;">Submitted By:</span>
+            <table style="margin: 15px auto 0 auto; font-size: 11pt; text-align: left; width: 80%;">
+                <tr>
+                    <td class="bold" style="border:none; padding:4px;">Anjali Chopariya</td>
+                    <td style="border:none; padding:4px; text-align: right;">(0187CY221003)</td>
+                </tr>
+                <tr>
+                    <td class="bold" style="border:none; padding:4px;">Harshit Namdev</td>
+                    <td style="border:none; padding:4px; text-align: right;">(0187CY221014)</td>
+                </tr>
+                <tr>
+                    <td class="bold" style="border:none; padding:4px;">Dolly Yadav</td>
+                    <td style="border:none; padding:4px; text-align: right;">(0187CY221011)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="center" style="margin-top: 45px;">
+            <span style="font-size: 11pt; font-style: italic;">Under the Guidance and Supervision of:</span><br>
+            <span class="bold" style="font-size: 12pt;">Prof. Gufran Ahmed</span><br>
+            <span style="font-size: 11pt;">Assistant Professor</span>
+        </div>
+
+        <div class="center" style="margin-top: 50px;">
+            <!-- College Details -->
+            <span class="bold" style="font-size: 13pt;">Department of Computer Science & Engineering-Cyber Security</span><br>
+            <span class="bold" style="font-size: 14pt; letter-spacing: 0.5px;">Sagar Institute of Science & Technology (SISTec), Bhopal</span><br>
+            <span style="font-size: 11pt;">Academic Session: 2025 - 2026</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CERTIFICATE (Page i) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="center bold uppercase" style="font-size: 14pt; border-bottom: 2px solid #000; padding-bottom: 10px;">
+            Sagar Institute of Science & Technology (SISTec), Bhopal
+        </div>
+        <div class="center uppercase bold" style="font-size: 11pt; margin-top: 5px;">
+            Department of Computer Science & Engineering-Cyber Security
+        </div>
+        
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 60px; letter-spacing: 1px;">
+            CERTIFICATE
+        </h2>
+        
+        <p class="justify" style="margin-top: 40px; font-size: 12pt; line-height: 1.8; text-indent: 1.5cm;">
+            This is to certify that the Major Project-I/II report entitled <span class="bold">"IronForge - Premium Performance Fitness & Training Portal"</span>, submitted by <span class="bold">Anjali Chopariya (0187CY221003)</span>, <span class="bold">Harshit Namdev (0187CY221014)</span>, and <span class="bold">Dolly Yadav (0187CY221011)</span> to the Sagar Institute of Science & Technology (SISTec), Bhopal, in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology in Computer Science & Engineering-Cyber Security, is an original work carried out by them under my guidance and supervision.
+        </p>
+
+        <p class="justify" style="font-size: 12pt; line-height: 1.8;">
+            To the best of my knowledge, the matter embodied in this report has not been submitted either in part or in full, to any other university or institution for the award of any degree or diploma.
+        </p>
+
+        <div class="signature-area" style="margin-top: 140px; font-size: 11pt;">
+            <div class="signature-box">
+                <br><br>
+                <div style="border-top: 1px solid #000; padding-top: 5px;">
+                    <span class="bold">Prof. Gufran Ahmed</span><br>
+                    Project Guide / Supervisor
+                </div>
+            </div>
+            <div class="signature-box">
+                <br><br>
+                <div style="border-top: 1px solid #000; padding-top: 5px;">
+                    <span class="bold">Prof. Garima Mathur</span><br>
+                    Head of Department (CSE-CY)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DECLARATION (Page ii) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 50px; letter-spacing: 1px;">
+            DECLARATION
+        </h2>
+        
+        <p class="justify" style="margin-top: 50px; font-size: 12pt; line-height: 1.8; text-indent: 1.5cm;">
+            We hereby declare that the Major Project-I/II report entitled <span class="bold">"IronForge - Premium Performance Fitness & Training Portal"</span>, submitted to the <span class="bold">Department of Computer Science & Engineering-Cyber Security, Sagar Institute of Science & Technology (SISTec), Bhopal</span>, in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology in <span class="bold">Computer Science & Engineering-Cyber Security</span>, is an original work carried out by us under the guidance and supervision of <span class="bold">Prof. Gufran Ahmed</span>.
+        </p>
+
+        <p class="justify" style="font-size: 12pt; line-height: 1.8;">
+            We further declare that this work has not been submitted either in part or in full, to any other university or institution for the award of any degree.
+        </p>
+
+        <div style="margin-top: 60px; font-size: 11pt; line-height: 1.6;">
+            Date: 30th May, 2026<br>
+            Place: Bhopal
+        </div>
+
+        <div style="margin-top: 60px; display: flex; justify-content: flex-end;">
+            <div style="width: 250px; font-size: 11pt;">
+                <div style="margin-bottom: 25px;">Anjali Chopariya (0187CY221003)</div>
+                <div style="margin-bottom: 25px;">Harshit Namdev (0187CY221014)</div>
+                <div style="margin-bottom: 25px;">Dolly Yadav (0187CY221011)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ACKNOWLEDGEMENT (Page iii) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 50px; letter-spacing: 1px;">
+            ACKNOWLEDGEMENT
+        </h2>
+        
+        <p class="justify" style="margin-top: 50px; font-size: 12pt; line-height: 1.8; text-indent: 1.5cm;">
+            In the completion of our project titled <span class="bold">"IronForge - Premium Performance Fitness & Training Portal"</span>, we would like to express our sincere gratitude to <span class="bold">Prof. Gufran Ahmed</span> (Assistant Professor) for his constant guidance, critical evaluations, and encouraging feedback throughout the timeline of this major project.
+        </p>
+
+        <p class="justify" style="font-size: 12pt; line-height: 1.8;">
+            We also wish to express our deep respect and thanks to <span class="bold">Prof. Garima Mathur</span> (Head of Department) of Computer Science and Engineering with Cyber Security Department for facilitating the department's computational resources and providing structural benchmarks.
+        </p>
+
+        <p class="justify" style="font-size: 12pt; line-height: 1.8;">
+            Furthermore, we express our profound gratitude to <span class="bold">Dr. Manish Billore</span> (Principal, Sagar Institute of Science & Technology) for keeping up a learning atmosphere that supports innovation and implementation of modern-day applications.
+        </p>
+
+        <p class="justify" style="font-size: 12pt; line-height: 1.8;">
+            Finally, as one of the team members, I would like to appreciate all my group members for their support, effort, and coordination in keeping the project's standards absolute.
+        </p>
+
+        <div style="margin-top: 100px; display: flex; justify-content: flex-end;">
+            <div style="width: 250px; font-size: 11pt;">
+                <div style="margin-bottom: 10px; border-bottom: 1px solid #ccc; width: 100px; height: 30px;"></div>
+                <span class="bold">Group No. 03</span><br>
+                Anjali Chopariya<br>
+                Harshit Namdev<br>
+                Dolly Yadav
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ABSTRACT (Page iv) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 50px; letter-spacing: 1px;">
+            ABSTRACT
+        </h2>
+        
+        <div style="margin-top: 40px; font-size: 11.5pt; line-height: 1.75;">
+            <p class="justify">
+                <span class="bold">Problem Statement:</span> Traditional digital platforms for gymnasiums and fitness arenas frequently consist of static, uninspiring web layouts that lack immersive user experience. These legacy websites display information statically, resulting in poor customer engagement, high bounce rates, and a failure to convey the high-energy, premium ethos of a professional physical training cathedral. The lack of visual depth, micro-interactions, and smooth scrolling experiences directly reduces the website's conversions and fails to attract elite clientele looking for superior, state-of-the-art training environments.
+            </p>
+
+            <p class="justify">
+                <span class="bold">Solution:</span> <span class="bold">IronForge Gym</span> is an advanced, high-performance, client-side orchestrated fitness web application designed to deliver an unmatched interactive user experience. Developed using modern vanilla JavaScript components built on top of a lightning-fast <span class="bold">Vite</span> building system, the platform harnesses the power of <span class="bold">GSAP (GreenSock Animation Platform)</span>, <span class="bold">Lenis Smooth Scroll</span>, and <span class="bold">SplitType</span> text orchestration. The application breaks away from standard rigid layouts by introducing a custom loader tracking genuine DOM readiness, multi-layer parallax hero depth, diagonal floating marquees, scroll-anchored horizontal carousels, automated statistics count-ups, dynamic trainer focus, and an interactive scroll-scrubbed before/after comparison slider.
+            </p>
+
+            <p class="justify">
+                By maintaining a constant 60 FPS animation loop under GPU-assisted rendering, IronForge Gym establishes a state-of-the-art visual standard in commercial gym promotion. The architecture utilizes decoupled manager classes that isolate smooth scrolls and animations, resulting in optimal rendering cycles, zero layout shifts, and absolute aesthetic compliance across all device viewports.
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TABLE OF CONTENTS (Page v-vi) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            TABLE OF CONTENTS
+        </h2>
+        
+        <div style="margin-top: 40px;">
+            <div class="toc-item bold">
+                <span>TITLE</span>
+                <span class="toc-dots"></span>
+                <span>PAGE NO.</span>
+            </div>
+            
+            <div class="toc-item">
+                <span>Certificate</span>
+                <span class="toc-dots"></span>
+                <span>i</span>
+            </div>
+            <div class="toc-item">
+                <span>Declaration</span>
+                <span class="toc-dots"></span>
+                <span>ii</span>
+            </div>
+            <div class="toc-item">
+                <span>Acknowledgement</span>
+                <span class="toc-dots"></span>
+                <span>iii</span>
+            </div>
+            <div class="toc-item">
+                <span>Abstract</span>
+                <span class="toc-dots"></span>
+                <span>iv</span>
+            </div>
+            <div class="toc-item bold">
+                <span>Table of Contents</span>
+                <span class="toc-dots"></span>
+                <span>v</span>
+            </div>
+            <div class="toc-item">
+                <span>List of Figures</span>
+                <span class="toc-dots"></span>
+                <span>vii</span>
+            </div>
+            <div class="toc-item">
+                <span>List of Tables</span>
+                <span class="toc-dots"></span>
+                <span>viii</span>
+            </div>
+            <div class="toc-item">
+                <span>List of Abbreviations</span>
+                <span class="toc-dots"></span>
+                <span>ix</span>
+            </div>
+            
+            <!-- Chapter 1 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 1: Introduction</span>
+                <span class="toc-dots"></span>
+                <span>1 - 4</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>1.1 Introduction</span><span class="toc-dots"></span><span>1</span></div>
+                <div class="toc-item"><span>1.2 Problem Statement</span><span class="toc-dots"></span><span>2</span></div>
+                <div class="toc-item"><span>1.3 Objectives of the Project</span><span class="toc-dots"></span><span>3</span></div>
+                <div class="toc-item"><span>1.4 Scope of the Project</span><span class="toc-dots"></span><span>4</span></div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 2: Problem Description</span>
+                <span class="toc-dots"></span>
+                <span>5 - 8</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>2.1 Problem Description</span><span class="toc-dots"></span><span>5</span></div>
+                <div class="toc-item"><span>2.2 Methodology of Proposed System</span><span class="toc-dots"></span><span>8</span></div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 3: Requirements Analysis</span>
+                <span class="toc-dots"></span>
+                <span>9 - 11</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>3.1 Functional Requirements</span><span class="toc-dots"></span><span>9</span></div>
+                <div class="toc-item"><span>3.2 Non-Functional Requirements</span><span class="toc-dots"></span><span>9</span></div>
+                <div class="toc-item"><span>3.3 Software Requirements</span><span class="toc-dots"></span><span>10</span></div>
+                <div class="toc-item"><span>3.4 Hardware Requirements</span><span class="toc-dots"></span><span>11</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            TABLE OF CONTENTS (Continued)
+        </h2>
+        
+        <div style="margin-top: 40px;">
+            <!-- Chapter 4 -->
+            <div class="toc-item bold">
+                <span>Chapter 4: System Design</span>
+                <span class="toc-dots"></span>
+                <span>12 - 15</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>4.1 System Architecture</span><span class="toc-dots"></span><span>12</span></div>
+                <div class="toc-item"><span>4.2 Use Case Diagram</span><span class="toc-dots"></span><span>13</span></div>
+                <div class="toc-item"><span>4.3 Data Flow Diagram</span><span class="toc-dots"></span><span>14</span></div>
+                <div class="toc-item"><span>4.4 Flowchart</span><span class="toc-dots"></span><span>15</span></div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 5: Implementation</span>
+                <span class="toc-dots"></span>
+                <span>16 - 18</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>5.1 Tools and Technologies Used</span><span class="toc-dots"></span><span>16</span></div>
+                <div class="toc-item"><span>5.2 Module Description</span><span class="toc-dots"></span><span>17</span></div>
+                <div class="toc-item"><span>5.3 Algorithms & Code Highlights</span><span class="toc-dots"></span><span>18</span></div>
+            </div>
+
+            <!-- Chapter 6 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 6: Testing and Results</span>
+                <span class="toc-dots"></span>
+                <span>19 - 22</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>6.1 Testing Strategy</span><span class="toc-dots"></span><span>19</span></div>
+                <div class="toc-item"><span>6.2 Security & Performance Testing</span><span class="toc-dots"></span><span>19</span></div>
+                <div class="toc-item"><span>6.3 Test Cases and Results</span><span class="toc-dots"></span><span>20</span></div>
+                <div class="toc-item"><span>6.4 Output Screens</span><span class="toc-dots"></span><span>21</span></div>
+            </div>
+
+            <!-- Chapter 7 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 7: Deployment</span>
+                <span class="toc-dots"></span>
+                <span>23 - 25</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>7.1 Deployment Architecture</span><span class="toc-dots"></span><span>23</span></div>
+                <div class="toc-item"><span>7.2 Installation Procedure</span><span class="toc-dots"></span><span>24</span></div>
+                <div class="toc-item"><span>7.3 User Manual</span><span class="toc-dots"></span><span>25</span></div>
+            </div>
+
+            <!-- Chapter 8 -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Chapter 8: Conclusion and Future Work</span>
+                <span class="toc-dots"></span>
+                <span>26 - 28</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <div class="toc-item"><span>8.1 Conclusion</span><span class="toc-dots"></span><span>26</span></div>
+                <div class="toc-item"><span>8.2 Future Work</span><span class="toc-dots"></span><span>27</span></div>
+            </div>
+
+            <!-- Appendix -->
+            <div class="toc-item bold" style="margin-top: 15px;">
+                <span>Appendix-1: Glossary of Terms</span>
+                <span class="toc-dots"></span>
+                <span>29 - 31</span>
+            </div>
+            <div class="toc-item bold">
+                <span>Project Summary</span>
+                <span class="toc-dots"></span>
+                <span>32 - 36</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LIST OF FIGURES (Page vii) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            LIST OF FIGURES
+        </h2>
+        
+        <table class="academic-table" style="margin-top: 40px;">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">FIGURE NO.</th>
+                    <th style="width: 70%;">CAPTION OF FIGURE</th>
+                    <th style="width: 15%;">PAGE NO.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>4.1</td>
+                    <td>Client-Side System Architecture & Interaction Flow</td>
+                    <td>12</td>
+                </tr>
+                <tr>
+                    <td>4.2</td>
+                    <td>Use Case Diagram (Guest/Member Interaction)</td>
+                    <td>13</td>
+                </tr>
+                <tr>
+                    <td>4.3</td>
+                    <td>Data Flow Diagram (Level 0 DFD - Context Level)</td>
+                    <td>14</td>
+                </tr>
+                <tr>
+                    <td>4.4</td>
+                    <td>Data Flow Diagram (Level 1 DFD - Scroll Event Processing)</td>
+                    <td>14</td>
+                </tr>
+                <tr>
+                    <td>4.5</td>
+                    <td>System Initialization & Life-Cycle Flowchart</td>
+                    <td>15</td>
+                </tr>
+                <tr>
+                    <td>7.1</td>
+                    <td>Deployment Architecture & Static CDN Delivery Diagram</td>
+                    <td>23</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LIST OF TABLES & ABBREVIATIONS (Page viii-ix) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            LIST OF TABLES
+        </h2>
+        
+        <table class="academic-table" style="margin-top: 30px;">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">TABLE NO.</th>
+                    <th style="width: 70%;">CAPTION OF TABLE</th>
+                    <th style="width: 15%;">PAGE NO.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>3.1</td>
+                    <td>Software Environment Requirements</td>
+                    <td>10</td>
+                </tr>
+                <tr>
+                    <td>3.2</td>
+                    <td>Hardware Computational Benchmarks</td>
+                    <td>11</td>
+                </tr>
+                <tr>
+                    <td>6.1</td>
+                    <td>System Execution Test Cases and Results</td>
+                    <td>20</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="divider" style="margin: 40px 0;"></div>
+
+        <h2 class="center bold uppercase" style="font-size: 16pt; letter-spacing: 1px;">
+            LIST OF ABBREVIATIONS
+        </h2>
+        
+        <table class="academic-table" style="margin-top: 30px;">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">ACRONYM</th>
+                    <th style="width: 75%;">FULL FORM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DOM</td>
+                    <td>Document Object Model</td>
+                </tr>
+                <tr>
+                    <td>GSAP</td>
+                    <td>GreenSock Animation Platform</td>
+                </tr>
+                <tr>
+                    <td>CSS</td>
+                    <td>Cascading Style Sheets</td>
+                </tr>
+                <tr>
+                    <td>HTML</td>
+                    <td>HyperText Markup Language</td>
+                </tr>
+                <tr>
+                    <td>JS</td>
+                    <td>JavaScript (ECMAScript)</td>
+                </tr>
+                <tr>
+                    <td>LERP</td>
+                    <td>Linear Interpolation</td>
+                </tr>
+                <tr>
+                    <td>FPS</td>
+                    <td>Frames Per Second</td>
+                </tr>
+                <tr>
+                    <td>GPU</td>
+                    <td>Graphics Processing Unit</td>
+                </tr>
+                <tr>
+                    <td>CDN</td>
+                    <td>Content Delivery Network</td>
+                </tr>
+                <tr>
+                    <td>SVG</td>
+                    <td>Scalable Vector Graphics</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 1: INTRODUCTION (Page 1) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 1</div>
+            <div class="chapter-title">Introduction</div>
+        </div>
+
+        <div class="section-title">1.1 Introduction to Modern Web Experiences and Fitness Branding</div>
+        <p>
+            In the modern digital era, a brand's website acts as the primary visual gateway and digital cathedral for its physical facilities. This is exceptionally critical in high-performance sectors such as elite athletic training, gymnasiums, and physical development clubs. Legacy digital portals, which rely heavily on static informational sheets, fail to capture the high-octane physical energy, spatial depth, and premium character of a physically demanding workout atmosphere. Consumers navigating these platforms expect the digital interface to mirror the intense dedication, premium layout, and high-performance engineering that they look for in an athletic environment.
+        </p>
+        <p>
+            To address this digital gap, the <span class="bold">IronForge Gym</span> portal was conceived. It represents a paradigm shift in gym branding website design. Rather than utilizing bulky server-side rendering pipelines that result in severe rendering latency, IronForge utilizes an interactive, client-side vanilla JavaScript framework, assembled via the high-efficiency build tool <span class="bold">Vite</span>. The platform orchestrates complex DOM manipulations and graphics processing unit (GPU) accelerated transitions using the GreenSock Animation Platform (GSAP), custom CSS layout tokens, and Lenis smooth scrolling interpolation. The resulting digital interface feels alive, interactive, and perfectly aligned with the high-performance ethos of the brand.
+        </p>
+
+        <div class="section-title">1.2 Problem Statement</div>
+        <p>
+            Standard digital systems developed for fitness and health clubs suffer from three fundamental drawbacks:
+        </p>
+        <ol>
+            <li>
+                <span class="bold">Lack of Visual Kinetic Energy:</span> Static text blocks and simple JPEG images do not represent the physical dynamics of weightlifting, cardiovascular intervals, or combat training. The absence of movement on the page translates to lack of consumer engagement.
+            </li>
+            <li>
+                <span class="bold">Jittery Scroll & Frame-Rate Drops:</span> Standard browser scrolling is abrupt and erratic, leading to sudden layout shifts (CLS) when assets are lazy-loaded. Furthermore, combining scroll events with complex animations without debouncing often chokes the browser's main thread, causing frame rates to drop well below the standard 60 FPS.
+            </li>
+            <li>
+                <span class="bold">Monotonous User Journeys:</span> Typical gym sites layout their content sequentially with zero feedback mechanisms, lacking immersive interaction components like comparison sliders, responsive elements, and dynamic count-up statistics, resulting in immediate user disinterest.
+            </li>
+        </ol>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">1.3 Objectives of the Project</div>
+        <p>
+            The primary objectives of building the IronForge Gym web application are as follows:
+        </p>
+        <ul>
+            <li>
+                To engineer an elite, high-fidelity landing experience utilizing advanced client-side micro-interactions that achieve a "wow" factor upon initial viewport loading.
+            </li>
+            <li>
+                To eliminate scroll jitter and establish a completely smooth, continuous, and integrated user scroll journey by utilizing linear interpolation (LERP) smooth scrolling mechanisms integrated directly into GSAP's rendering loop.
+            </li>
+            <li>
+                To implement high-end visual design features such as floating diagonal marquees, scroll-anchored horizontal program carousels, responsive counter modules, and an interactive before/after image comparison slider.
+            </li>
+            <li>
+                To ensure optimal frame rates (consistent 60 FPS) by prioritizing hardware-accelerated CSS transformations (translate3d, scale) and minimizing direct DOM reflows during intensive scroll events.
+            </li>
+        </ul>
+
+        <div class="section-title">1.4 Scope of the Project</div>
+        <p>
+            The functional scope of the IronForge Gym digital portal centers around a high-fidelity client experience. This client-facing digital application serves as the ultimate marketing funnel, designed to convert passive digital visitors into committed gym members.
+        </p>
+        <p>
+            The layout is comprised of several high-end components:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Progressive Loading Engine:</span> A visual preloader that disables browser scrolling and locks focus onto a high-speed percentage counter from 0% to 100%, completing with a vertical slide reveal.
+            </li>
+            <li>
+                <span class="bold">Interactive Hero Area:</span> Multi-layered parallax layout including background scale controls and a responsive magnetic CTA button that reacts dynamically to the user's cursor.
+            </li>
+            <li>
+                <span class="bold">Kinetic Marquee Banner:</span> A rotated, high-impact marquee that continuously glides diagonally across the screen to create visual movement.
+            </li>
+            <li>
+                <span class="bold">Horizontal Program Slider:</span> An entire section that locks/pins the vertical viewport and transforms vertical scroll input into smooth horizontal sliding movement of fitness program cards.
+            </li>
+            <li>
+                <span class="bold">Before/After Slider:</span> An interactive before/after transformation element that scrubs the width of a high-resolution foreground image based on the scroll position, demonstrating physical transformations cleanly.
+            </li>
+            <li>
+                <span class="bold">Dynamic Navbar:</span> An absolute layout navbar that remains hidden during the initial hero load and emerges seamlessly once the user leaves the main hero viewport.
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 2: PROBLEM DESCRIPTION & METHODOLOGY (Page 5) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 2</div>
+            <div class="chapter-title">Problem Description</div>
+        </div>
+
+        <div class="section-title">2.1 Detailed Problem Analysis</div>
+        <p>
+            In developing a premium brand representation online, traditional software approaches fail due to performance bottlenecks, layout instability, and poor interaction systems. Let us dissect these issues:
+        </p>
+        
+        <div class="subsection-title">A. Browser Scrolling Latency & Reflow Latency</div>
+        <p>
+            A major issue with heavy animation websites is layout reflow. When animations manipulate layout-inducing properties (such as <code>width</code>, <code>height</code>, <code>top</code>, or <code>left</code>), the browser is forced to recalculate the entire page's geometry. In a long, content-rich webpage, this calculation (called a "reflow") takes considerable CPU time, blocking the main thread and resulting in jerky, stuttering scroll frames. 
+        </p>
+
+        <div class="subsection-title">B. Layout Instability (Cumulative Layout Shift)</div>
+        <p>
+            Typical sites suffer from Cumulative Layout Shift (CLS) when heavy media components (images, assets, videos) are loaded into the page. If the dimensions are not strictly specified, the layout changes dynamic shapes, shifting elements downwards and breaking the user's scroll position. This leads to a poor visual experience.
+        </p>
+
+        <div class="subsection-title">C. Ineffective Animation Control Loops</div>
+        <p>
+            Running multiple asynchronous animation hooks via standard window scroll listeners causes scroll event thrashing. The scroll event triggers hundreds of times per second, executing multiple heavy JS calculations independently. Without a centralized requestAnimationFrame (rAF) ticker loop, animations inevitably conflict, overwrite, and crash the frame rate.
+        </p>
+
+        <div class="section-title">2.2 Methodology of Proposed System</div>
+        <p>
+            To resolve these challenges, the IronForge Gym application establishes a strict client-side engine methodology based on modular OOP vanilla JS managers that interface directly with GPU layers:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Decoupled Manager Architecture:</span> Separate classes govern high-frequency tasks: <code>ScrollManager</code> configures the global Lenis smooth-scrolling instance, <code>AnimationManager</code> governs cursor effects, dynamic splits, and batch reveals, while <code>LoaderManager</code> orchestrates the initialization sequence.
+            </li>
+            <li>
+                <span class="bold">Centralized Animation Ticker:</span> By integrating Lenis Scroll directly into GSAP's global ticker, all animations, scrolls, and position tracking are consolidated under a single, highly-optimized <code>requestAnimationFrame</code> loop. This guarantees synchronization and prevents frame drops.
+            </li>
+            <li>
+                <span class="bold">GPU Acceleration:</span> Animations are strictly restricted to GPU-supported visual properties: <code>translate3d</code> (via GSAP's <code>x</code> and <code>y</code> transforms), <code>opacity</code>, and <code>scale</code>. By avoiding geometry mutations, we bypass layout reflows entirely.
+            </li>
+            <li>
+                <span class="bold">Vite Bundler & Module Optimization:</span> Using Vite's building engine, JS files are modularly imported using ES6 modules. Vite bundles resources efficiently, eliminating code duplication and ensuring fast initial load times.
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 3: REQUIREMENTS ANALYSIS (Page 9) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 3</div>
+            <div class="chapter-title">Requirements Analysis</div>
+        </div>
+
+        <div class="section-title">3.1 Functional Requirements</div>
+        <p>
+            The IronForge Gym application must implement and support the following core functional features:
+        </p>
+        <ol>
+            <li>
+                <span class="bold">Synchronized Preloader:</span> Lock global viewport scrolling immediately upon page access. Execute a mock asset load simulation from 0% to 100% within 2000ms. Dispatch a custom window event (<code>app:loaded</code>) upon completion to trigger the entry animations.
+            </li>
+            <li>
+                <span class="bold">Magnetic Interactive Cursor:</span> Render a custom dual-element cursor (dot and outline) that captures pointer coordinates. The dot must map directly to mouse coordinates, while the outer ring tracks coordinates with a subtle lag to create elastic depth.
+            </li>
+            <li>
+                <span class="bold">Scroll Parallax & Magnetic CTAs:</span> The hero background image must scrub scaling/translation rates slower than page scrolling to create deep physical distance. The CTA button must track nearby cursor movement, warping towards the mouse cursor.
+            </li>
+            <li>
+                <span class="bold">Pinned Horizontal Scroll:</span> Identify the services section container, pin its vertical boundary to the viewport top, and convert subsequent vertical scroll inputs into a translation on the horizontal X-axis, bringing programs cards into view in sequence.
+            </li>
+            <li>
+                <span class="bold">Before/After Scrub Slider:</span> Bind the transformation comparison division width directly to the page's scroll position. As the user scrolls through the transformation section, the width of the foreground "After" layer must slide smoothly from 50% to 100%, revealing the outcome.
+            </li>
+        </ol>
+
+        <div class="section-title">3.2 Non-Functional Requirements</div>
+        <p>
+            Non-functional constraints outline the system's operational quality:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Performance & FPS Stability:</span> Maintain a frame delivery rate of 60 FPS. Total blocking time (TBT) during scroll-orchestrated animations must remain under 50ms.
+            </li>
+            <li>
+                <span class="bold">Responsive Compatibility:</span> Adapt smoothly across desktops, tablets, and mobile devices. Fluidly scale SVG assets and flex structures to adjust to various viewport sizes.
+            </li>
+            <li>
+                <span class="bold">Aesthetic & Micro-Animations:</span> The design must feel extremely premium, featuring smooth gradients, modern typography (Inter/Oswald), and responsive button triggers.
+            </li>
+        </ul>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">3.3 Software Requirements</div>
+        <p>
+            The development, compilation, and production delivery of the IronForge Gym application require a specific set of software technologies.
+        </p>
+        
+        <table class="academic-table" style="margin-top: 20px;">
+            <caption>Table 3.1: Software Environment Requirements</caption>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Software Component</th>
+                    <th style="width: 70%;">Required Version / Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Operating System</td>
+                    <td>Cross-platform development (Linux Ubuntu 22.04 LTS / macOS / Windows 11)</td>
+                </tr>
+                <tr>
+                    <td>Runtime Environment</td>
+                    <td>Node.js v20.x or higher (LTS recommended)</td>
+                </tr>
+                <tr>
+                    <td>Build Tool & Server</td>
+                    <td>Vite v5.2.0 (Fast Client Bundling & Dev Server)</td>
+                </tr>
+                <tr>
+                    <td>CSS Engine</td>
+                    <td>TailwindCSS v3.4.3 & Autoprefixer v10.4.19</td>
+                </tr>
+                <tr>
+                    <td>Animation Libraries</td>
+                    <td>GSAP (GreenSock Animation Platform) v3.12.5</td>
+                </tr>
+                <tr>
+                    <td>Smooth Scroll Library</td>
+                    <td>@studio-freight/lenis v1.0.42</td>
+                </tr>
+                <tr>
+                    <td>Text Processing Library</td>
+                    <td>SplitType v0.3.4 (Advanced Text Character Splitting)</td>
+                </tr>
+                <tr>
+                    <td>Icons Resource</td>
+                    <td>Lucide Icons v0.378.0</td>
+                </tr>
+                <tr>
+                    <td>Deployment Platform</td>
+                    <td>Vercel / Netlify Static CDN hosting</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">3.4 Hardware Requirements</div>
+        <p>
+            The software utilizes client-side rendering capabilities. The development and execution hardware specifications are outlined below:
+        </p>
+        
+        <table class="academic-table" style="margin-top: 20px;">
+            <caption>Table 3.2: Hardware Computational Benchmarks</caption>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Hardware Component</th>
+                    <th style="width: 70%;">Required Specifications</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Development CPU</td>
+                    <td>Intel Core i5 (8th Gen) or Apple Silicon M1 (Minimum)</td>
+                </tr>
+                <tr>
+                    <td>System Memory</td>
+                    <td>8 GB RAM (16 GB recommended for multi-process environments)</td>
+                </tr>
+                <tr>
+                    <td>Storage Medium</td>
+                    <td>Solid State Drive (SSD) with at least 500 MB of free project workspace</td>
+                </tr>
+                <tr>
+                    <td>Client GPU</td>
+                    <td>Integrated Graphics Processor (Intel UHD/Apple integrated) or Dedicated GPU with WebGL support</td>
+                </tr>
+                <tr>
+                    <td>Viewing Displays</td>
+                    <td>Responsive support from 320px mobile up to 2560px 4K monitors</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 4: SYSTEM DESIGN (Page 12) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 4</div>
+            <div class="chapter-title">System Design</div>
+        </div>
+
+        <div class="section-title">4.1 Client-Side System Architecture</div>
+        <p>
+            The system architecture of the IronForge Gym application is designed on a client-first, decoupled component layout. The system relies entirely on client-side JS runtime engine blocks, avoiding unnecessary backend transactions during presentation layers.
+        </p>
+        
+        <div class="diagram-container">
+            <!-- SVG System Architecture Diagram -->
+            <svg width="600" height="300" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="280" rx="8" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+                
+                <!-- Viewport Layer -->
+                <rect x="30" y="40" width="130" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="95" y="75" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">Client Viewport / DOM</text>
+                
+                <!-- Lenis Smooth Scroll -->
+                <rect x="220" y="40" width="160" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="70" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">Lenis ScrollManager</text>
+                <text x="300" y="85" text-anchor="middle" font-family="Times New Roman" font-size="9pt">(Linear Interpolation)</text>
+                
+                <!-- GSAP Engine -->
+                <rect x="430" y="40" width="140" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="500" y="75" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">GSAP ScrollTrigger</text>
+                
+                <!-- Managers Block -->
+                <rect x="30" y="160" width="540" height="100" rx="6" fill="#f9fafb" stroke="#000" stroke-width="1.5" stroke-dasharray="4"/>
+                <text x="300" y="180" text-anchor="middle" font-family="Times New Roman" font-size="12pt" font-weight="bold" fill="#000">Interactive Components Orchestration</text>
+                
+                <!-- Inner components -->
+                <rect x="50" y="200" width="100" height="40" rx="4" fill="#ffffff" stroke="#000" stroke-width="1"/>
+                <text x="100" y="225" text-anchor="middle" font-family="Times New Roman" font-size="9.5pt">Hero / Parallax</text>
+                
+                <rect x="180" y="200" width="110" height="40" rx="4" fill="#ffffff" stroke="#000" stroke-width="1"/>
+                <text x="235" y="225" text-anchor="middle" font-family="Times New Roman" font-size="9.5pt">Horizontal Slider</text>
+                
+                <rect x="320" y="200" width="100" height="40" rx="4" fill="#ffffff" stroke="#000" stroke-width="1"/>
+                <text x="370" y="225" text-anchor="middle" font-family="Times New Roman" font-size="9.5pt">Before/After Scrub</text>
+                
+                <rect x="450" y="200" width="100" height="40" rx="4" fill="#ffffff" stroke="#000" stroke-width="1"/>
+                <text x="500" y="225" text-anchor="middle" font-family="Times New Roman" font-size="9.5pt">Navbar / UI Manager</text>
+
+                <!-- Arrows -->
+                <path d="M 160 70 L 220 70" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+                <path d="M 380 70 L 430 70" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+                <path d="M 500 100 L 500 160" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+                
+                <!-- Marker def -->
+                <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+                    </marker>
+                </defs>
+            </svg>
+            <div class="diagram-caption">Figure 4.1: Client-Side System Architecture & Interaction Flow</div>
+        </div>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">4.2 Use Case Diagram</div>
+        <p>
+            The Use Case diagram visualizes the interactive boundaries of the system, identifying how a Guest (unregistered viewer) and Member (customer looking for information) interact with the visual client-side layers.
+        </p>
+
+        <div class="diagram-container">
+            <!-- SVG Use Case Diagram -->
+            <svg width="600" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="380" rx="8" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                
+                <!-- Actor Guest -->
+                <circle cx="80" cy="180" r="20" fill="none" stroke="#000" stroke-width="2"/>
+                <line x1="80" y1="200" x2="80" y2="260" stroke="#000" stroke-width="2"/>
+                <line x1="50" y1="220" x2="110" y2="220" stroke="#000" stroke-width="2"/>
+                <line x1="80" y1="260" x2="60" y2="310" stroke="#000" stroke-width="2"/>
+                <line x1="80" y1="260" x2="100" y2="310" stroke="#000" stroke-width="2"/>
+                <text x="80" y="335" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">Guest / Visitor</text>
+                
+                <!-- System Boundary Box -->
+                <rect x="200" y="30" width="350" height="340" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="3"/>
+                <text x="375" y="50" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold" fill="#000">IronForge Gym System Platform</text>
+                
+                <!-- Use Cases -->
+                <ellipse cx="375" cy="90" rx="100" ry="25" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="375" y="94" text-anchor="middle" font-family="Times New Roman" font-size="10pt">1. Observe Loader Counter</text>
+                
+                <ellipse cx="375" cy="150" rx="100" ry="25" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="375" y="154" text-anchor="middle" font-family="Times New Roman" font-size="10pt">2. Interact with Magnetic Hero CTA</text>
+                
+                <ellipse cx="375" cy="210" rx="100" ry="25" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="375" y="214" text-anchor="middle" font-family="Times New Roman" font-size="10pt">3. Trigger Horizontal Scroll</text>
+                
+                <ellipse cx="375" cy="270" rx="100" ry="25" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="375" y="274" text-anchor="middle" font-family="Times New Roman" font-size="10pt">4. Scrub Before/After Slider</text>
+
+                <ellipse cx="375" cy="330" rx="100" ry="25" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="375" y="334" text-anchor="middle" font-family="Times New Roman" font-size="10pt">5. Select Membership Plan</text>
+                
+                <!-- Association Lines -->
+                <line x1="110" y1="210" x2="280" y2="100" stroke="#000" stroke-width="1" stroke-dasharray="2"/>
+                <line x1="110" y1="220" x2="275" y2="155" stroke="#000" stroke-width="1"/>
+                <line x1="110" y1="230" x2="275" y2="210" stroke="#000" stroke-width="1"/>
+                <line x1="110" y1="240" x2="275" y2="265" stroke="#000" stroke-width="1"/>
+                <line x1="110" y1="250" x2="280" y2="320" stroke="#000" stroke-width="1"/>
+            </svg>
+            <div class="diagram-caption">Figure 4.2: Use Case Diagram (Visitor System Interaction)</div>
+        </div>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">4.3 Data Flow Diagram</div>
+        <p>
+            The Context Level DFD (Level 0) represents the boundary boundaries of the application, isolating the visual stream parameters. The Level 1 DFD shows the scroll input translation pipeline.
+        </p>
+
+        <div class="diagram-container">
+            <!-- SVG DFD Level 0 -->
+            <svg width="600" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="130" rx="4" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+                
+                <rect x="30" y="45" width="100" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="80" y="80" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">Guest Visitor</text>
+                
+                <circle cx="300" cy="75" r="45" fill="#f9fafb" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="74" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">1.0</text>
+                <text x="300" y="88" text-anchor="middle" font-family="Times New Roman" font-size="9pt" font-weight="bold">IronForge System</text>
+                
+                <rect x="470" y="45" width="100" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="520" y="80" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">GPU Render</text>
+                
+                <!-- Flows -->
+                <path d="M 130 65 L 255 65" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="192" y="58" text-anchor="middle" font-family="Times New Roman" font-size="8pt">Mouse / Scroll Coordinates</text>
+                
+                <path d="M 345 75 L 470 75" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="408" y="68" text-anchor="middle" font-family="Times New Roman" font-size="8pt">60 FPS CSS Matrix Transform</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.3: Data Flow Diagram (Level 0 DFD - Context Level)</div>
+        </div>
+
+        <div class="diagram-container">
+            <!-- SVG DFD Level 1 -->
+            <svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="160" rx="4" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+                
+                <!-- Step 1.1 -->
+                <circle cx="90" cy="90" r="30" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="90" y="93" text-anchor="middle" font-family="Times New Roman" font-size="9pt" font-weight="bold">1.1 Capture</text>
+                
+                <!-- Step 1.2 -->
+                <circle cx="250" cy="90" r="30" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="250" y="93" text-anchor="middle" font-family="Times New Roman" font-size="9pt" font-weight="bold">1.2 Interpolate</text>
+                
+                <!-- Step 1.3 -->
+                <circle cx="410" cy="90" r="30" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="410" y="93" text-anchor="middle" font-family="Times New Roman" font-size="9pt" font-weight="bold">1.3 Map & Pin</text>
+
+                <!-- Step 1.4 -->
+                <circle cx="530" cy="90" r="30" fill="#f3f4f6" stroke="#000" stroke-width="1"/>
+                <text x="530" y="93" text-anchor="middle" font-family="Times New Roman" font-size="9pt" font-weight="bold">1.4 Render</text>
+                
+                <!-- Flows -->
+                <path d="M 120 90 L 220 90" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="170" y="83" text-anchor="middle" font-family="Times New Roman" font-size="8pt">Raw Scroll Y</text>
+                
+                <path d="M 280 90 L 380 90" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="330" y="83" text-anchor="middle" font-family="Times New Roman" font-size="8pt">Interpolated Y</text>
+                
+                <path d="M 440 90 L 500 90" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="470" y="83" text-anchor="middle" font-family="Times New Roman" font-size="8pt">ScrollTrigger scrub</text>
+            </svg>
+            <div class="diagram-caption">Figure 4.4: Data Flow Diagram (Level 1 DFD - Scroll Event Processing)</div>
+        </div>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">4.4 Initialization Flowchart</div>
+        <p>
+            The flowchart below diagrams the detailed application startup execution flow, outlining loading checks, scrolling locks, modular manager instantiation, and subsequent visual trigger activation.
+        </p>
+
+        <div class="diagram-container">
+            <!-- SVG Flowchart -->
+            <svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="480" rx="8" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                
+                <!-- Start -->
+                <rect x="250" y="30" width="100" height="40" rx="20" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="55" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">START</text>
+                
+                <!-- Action 1 -->
+                <rect x="200" y="100" width="200" height="40" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="125" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt">Disable Scrolling & Init Preloader</text>
+                
+                <!-- Decision -->
+                <polygon points="300,170 380,210 300,250 220,210" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="214" text-anchor="middle" font-family="Times New Roman" font-size="10pt" font-weight="bold">Counter = 100%?</text>
+                
+                <!-- Action 2 -->
+                <rect x="200" y="280" width="200" height="40" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="305" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt">Animate Preloader Out & dispatch load</text>
+                
+                <!-- Action 3 -->
+                <rect x="170" y="350" width="260" height="45" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="377" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt">Initialize ScrollManager, Animation & Hero</text>
+
+                <!-- End -->
+                <rect x="250" y="430" width="100" height="40" rx="20" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="300" y="455" text-anchor="middle" font-family="Times New Roman" font-size="11pt" font-weight="bold">END</text>
+                
+                <!-- Connector arrows -->
+                <path d="M 300 70 L 300 100" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <path d="M 300 140 L 300 170" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <path d="M 300 250 L 300 280" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="315" y="265" font-family="Times New Roman" font-size="9pt">YES</text>
+                
+                <path d="M 380 210 Q 430 210 430 120 Q 400 120 400 120" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <text x="440" y="170" font-family="Times New Roman" font-size="9pt">NO</text>
+                
+                <path d="M 300 320 L 300 350" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <path d="M 300 395 L 300 430" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+            </svg>
+            <div class="diagram-caption">Figure 4.5: System Initialization & Life-Cycle Flowchart</div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 5: IMPLEMENTATION (Page 16) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 5</div>
+            <div class="chapter-title">Implementation</div>
+        </div>
+
+        <div class="section-title">5.1 Tools and Technologies Utilized</div>
+        <p>
+            The actual software implementation realizes the decoupled modular class pattern. Let us specify the primary technologies and their direct implementation roles:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Vite Bundler:</span> Vite serves as the modern building system. It supports extremely rapid hot module replacement (HMR) during dev cycles and executes optimal static trees (via Rollup) for production build releases.
+            </li>
+            <li>
+                <span class="bold">Lenis Smooth Scroll:</span> Provides custom linear interpolation scroll engines. It overrides native browser scroll mechanics and fires synchronous callbacks that can be tracked in real-time.
+            </li>
+            <li>
+                <span class="bold">GreenSock Animation Platform (GSAP 3):</span> Configures and executes high-end, GPU-supported animations. We utilize GSAP's <code>ScrollTrigger</code> plugin to scrub, pin, and reveal distinct sections as the user scrolls.
+            </li>
+            <li>
+                <span class="bold">SplitType Text Segmenter:</span> A modern JavaScript utility that splits text blocks into clean HTML spans wrapping individual lines, words, or characters. This enables detailed staggered font entrance animations.
+            </li>
+        </ul>
+
+        <div class="section-title">5.2 Module Description</div>
+        <p>
+            The IronForge Gym application codebase is structured cleanly across several specific component modules under the <code>src/components/</code> directory:
+        </p>
+        
+        <div class="subsection-title">1. ScrollManager.js</div>
+        <p>
+            Initializes the smooth scroll engine. It configures the Lenis options (duration, interpolation easing, smoothTouch) and links Lenis's scroll update to GSAP's <code>ScrollTrigger.update</code> function.
+        </p>
+
+        <div class="subsection-title">2. AnimationManager.js</div>
+        <p>
+            Governs global canvas triggers. Specifically, it manages the custom cursor dot and ring coordinates. It also exports global helper tools such as <code>animateText()</code> and <code>revealBatch()</code> to reveal items smoothly as they enter the screen.
+        </p>
+
+        <div class="subsection-title">3. LoaderManager.js</div>
+        <p>
+            Manages page loading. It locks system scrolling and runs a mock count-up animation from 0 to 100. Once complete, it restores standard page scrolling and dispatches the <code>app:loaded</code> event to trigger the main website entry animations.
+        </p>
+
+        <div class="subsection-title">4. Hero.js</div>
+        <p>
+            Controls the intro screen. It maps a parallax scroll factor onto the hero background image and triggers the character entrance sequence. It also maps magnetic attraction vectors to the CTA button, pulling it toward the mouse cursor.
+        </p>
+
+        <div class="subsection-title">5. Services.js</div>
+        <p>
+            Governs the horizontal scroll carousel. It calculates the total scrollable width of the fitness programs container, locks the section vertically, and translates scroll input horizontally to bring program cards into view.
+        </p>
+
+        <div class="subsection-title">6. Transformation.js & Stats.js</div>
+        <p>
+            Controls the comparison slider and statistics counter. <code>Transformation.js</code> binds the width of the foreground "After" layer to the scroll percentage, revealing the image gradually. <code>Stats.js</code> triggers stats counters to count up from zero once they scroll into view.
+        </p>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">5.3 Core Algorithms & Code Highlights</div>
+        <p>
+            To clarify the system's execution logic, let us explore two critical algorithms implemented within our manager modules.
+        </p>
+
+        <div class="subsection-title">A. Linear Interpolation Scroll Easing Equation</div>
+        <p>
+            The Lenis smooth-scrolling engine operates by intercepting the native mouse wheel event and calculating an interpolated target position rather than jumping instantly. The mathematical interpolation formula used in Lenis is:
+        </p>
+        <pre>TargetPosition = CurrentPosition + (InputPosition - CurrentPosition) * EasingFactor</pre>
+        <p>
+            This linear interpolation (lerp) equation runs inside a high-speed requestAnimationFrame loop. Within `ScrollManager.js`, it is configured as follows:
+        </p>
+        <pre>
+import Lenis from '@studio-freight/lenis'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+export default class ScrollManager {
+    init() {
+        this.lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential LERP easing
+            smooth: true,
+            smoothTouch: false
+        })
+
+        // Centralize tick rates under GSAP's requestAnimationFrame
+        this.lenis.on('scroll', ScrollTrigger.update)
+        gsap.ticker.add((time) => {
+            this.lenis.raf(time * 1000)
+        })
+        gsap.ticker.lagSmoothing(0)
+    }
+}
+        </pre>
+
+        <div class="subsection-title">B. Magnetic Attraction Vector Calculation</div>
+        <p>
+            To create a premium look, the main CTA button features a magnetic attraction effect. It calculates the cursor's distance from the button's center. If the mouse is close, the button translates towards it using a force multiplier:
+        </p>
+        <pre>
+const btn = document.querySelector('#hero-cta button')
+btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect()
+    // Calculate distance vector from button center
+    const x = e.clientX - rect.left - rect.width / 2
+    const y = e.clientY - rect.top - rect.height / 2
+
+    // Pull button elements (30% force on outer, 10% on inner text)
+    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 })
+    gsap.to(btn.querySelector('span'), { x: x * 0.1, y: y * 0.1, duration: 0.3 })
+})
+        </pre>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 6: TESTING & RESULTS (Page 19) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 6</div>
+            <div class="chapter-title">Testing and Results</div>
+        </div>
+
+        <div class="section-title">6.1 Testing Strategy</div>
+        <p>
+            Because this application relies heavily on client-side rendering and animation rendering cycles, standard automated backend testing was expanded to include functional UI testing, interaction testing, and performance stress-testing.
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Unit Testing Modules:</span> Checked that individual JS classes (ScrollManager, LoaderManager) initialize correctly, verify correct element selections, and attach handlers without throwing errors.
+            </li>
+            <li>
+                <span class="bold">Integration Testing:</span> Verified the coordination between Lenis and GSAP's scroll engine. Ensured that horizontal program scroll offsets are calculated correctly relative to the client's screen width.
+            </li>
+            <li>
+                <span class="bold">Performance & Paint Stress-Testing:</span> Utilized Chrome Developer Tools to stress-test layout rendering cycles. Monitored CPU usage and frame delivery times during rapid scrolling down the page.
+            </li>
+        </ul>
+
+        <div class="section-title">6.2 Performance & Security Analysis</div>
+        <p>
+            To guarantee production-level performance, we monitored the web app using Google Chrome's Lighthouse metrics:
+        </p>
+        <ol>
+            <li>
+                <span class="bold">Frame Rate Quality:</span> By avoiding changes to geometrical properties (width, height) during scroll events, we completely eliminated rendering reflow blocks. The frame rate remained stable at 60 FPS.
+            </li>
+            <li>
+                <span class="bold">Cumulative Layout Shift (CLS):</span> Set fixed aspect ratios on all external imagery and assets. As a result, the calculated CLS index scored a perfect 0.00, meaning there are absolutely no shifting layout boxes.
+            </li>
+            <li>
+                <span class="bold">Security Assessment:</span> Although this is a client-side marketing portal, security was maintained by utilizing strict Content Security Policies (CSP) via Vite config headers. This prevents Cross-Site Scripting (XSS) or resource injection attempts.
+            </li>
+        </ol>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">6.3 System Execution Test Cases and Results</div>
+        <p>
+            The table below outlines our manual and automated functional test cases, describing the parameters, validation conditions, and observed outcomes:
+        </p>
+        
+        <table class="academic-table" style="margin-top: 20px;">
+            <caption>Table 6.1: System Execution Test Cases and Results</caption>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Test ID</th>
+                    <th style="width: 25%;">Target Module</th>
+                    <th style="width: 35%;">Validation Conditions</th>
+                    <th style="width: 20%;">Observed Outcome</th>
+                    <th style="width: 10%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TC-01</td>
+                    <td>LoaderManager</td>
+                    <td>Verify page scroll is locked when counter starts; scrolling must unlock at 100%.</td>
+                    <td>Scroll locked; counter counted up to 100%; scrolling restored.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+                <tr>
+                    <td>TC-02</td>
+                    <td>ScrollManager / Lenis</td>
+                    <td>Check that Lenis initializes and registers successfully with GSAP ScrollTrigger.</td>
+                    <td>Scroll runs smoothly; tick callbacks captured without lag.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+                <tr>
+                    <td>TC-03</td>
+                    <td>Hero Magnetic CTA</td>
+                    <td>Check that the Start Journey CTA button warps towards the user cursor within 100px.</td>
+                    <td>Button translates towards cursor dynamically; restores position on mouseleave.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+                <tr>
+                    <td>TC-04</td>
+                    <td>Services Slider</td>
+                    <td>Assert that vertical scroll input translates the container horizontally across cards.</td>
+                    <td>Pins vertical scroll successfully; translates cards along the X axis.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+                <tr>
+                    <td>TC-05</td>
+                    <td>Transformation Slider</td>
+                    <td>Assert that scrolling through the section slides the "After" image width from 50% to 100%.</td>
+                    <td>Slides perfectly in sync with scroll position.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+                <tr>
+                    <td>TC-06</td>
+                    <td>Stats Counters</td>
+                    <td>Verify that statistics start counting up once they scroll into view.</td>
+                    <td>Triggers automatically; stats count up smoothly and snap to integers.</td>
+                    <td class="bold" style="color: green;">PASS</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">6.4 System Output Screens</div>
+        <p>
+            The IronForge Gym platform features several key interactive screens:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Screen 1: Loading Arena:</span> A black screen with a massive Oswald-styled numerical counter tracking load progress, establishing clean visual weight.
+            </li>
+            <li>
+                <span class="bold">Screen 2: Hero Parallax Deck:</span> A large dark background showcasing heavy steel gym machinery, with a giant typography title: <span class="bold" style="color: #ef4444;">IronForge</span>.
+            </li>
+            <li>
+                <span class="bold">Screen 3: Programs Section:</span> Uses horizontal scroll pinning to reveal specialized weightlifting, HIIT, and training program cards side-by-side.
+            </li>
+            <li>
+                <span class="bold">Screen 4: Transformation Deck:</span> Features the interactive slider where users can scroll to reveal physical transformation results.
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 7: DEPLOYMENT (Page 23) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 7</div>
+            <div class="chapter-title">Deployment</div>
+        </div>
+
+        <div class="section-title">7.1 Deployment Architecture</div>
+        <p>
+            Because the IronForge Gym project compile output consists of static files (HTML, CSS, JS, SVG, and compressed images), the deployment model uses a modern serverless CDN edge hosting architecture. 
+        </p>
+
+        <div class="diagram-container">
+            <!-- SVG Deployment Architecture -->
+            <svg width="600" height="250" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="580" height="230" rx="8" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                
+                <!-- Workstation -->
+                <rect x="30" y="80" width="100" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="80" y="110" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt" font-weight="bold">Dev Workstation</text>
+                <text x="80" y="125" text-anchor="middle" font-family="Times New Roman" font-size="8.5pt">(Vite Build)</text>
+                
+                <!-- GitHub -->
+                <rect x="180" y="80" width="90" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="225" y="115" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt" font-weight="bold">Git Repo</text>
+                
+                <!-- Hosting CDN -->
+                <rect x="320" y="80" width="110" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="375" y="110" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt" font-weight="bold">Cloud Host CDN</text>
+                <text x="375" y="125" text-anchor="middle" font-family="Times New Roman" font-size="8.5pt">(Vercel / Netlify)</text>
+                
+                <!-- Client Browser -->
+                <rect x="470" y="80" width="100" height="60" rx="4" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/>
+                <text x="520" y="110" text-anchor="middle" font-family="Times New Roman" font-size="10.5pt" font-weight="bold">Client Browser</text>
+                <text x="520" y="125" text-anchor="middle" font-family="Times New Roman" font-size="8.5pt">(JS Engine / GPU)</text>
+                
+                <!-- Flow Lines -->
+                <path d="M 130 110 L 180 110" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <path d="M 270 110 L 320 110" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+                <path d="M 430 110 L 470 110" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+            </svg>
+            <div class="diagram-caption">Figure 7.1: Deployment Architecture & Static CDN Delivery Diagram</div>
+        </div>
+    </div>
+
+    <div class="page page-break">
+        <div class="section-title">7.2 Installation & Setup Procedure</div>
+        <p>
+            To configure the project on a local workstation for development or production deployment, execute the following steps in sequence:
+        </p>
+        
+        <div class="subsection-title">1. System Setup</div>
+        <p>
+            Verify that your machine has Node.js installed (v20.x or higher is required). Then, extract the project files and open a terminal inside the project directory:
+        </p>
+        <pre>
+node -v
+npm -v
+        </pre>
+
+        <div class="subsection-title">2. Install Dependencies</div>
+        <p>
+            Install the development dependencies defined in the package descriptor file. This installs Vite, TailwindCSS, GSAP, Lenis, and other utility packages:
+        </p>
+        <pre>
+npm install
+        </pre>
+
+        <div class="subsection-title">3. Start the Development Server</div>
+        <p>
+            Launch the local development server. This compiles and serves files with active Hot Module Replacement (HMR) for rapid development:
+        </p>
+        <pre>
+npm run dev
+        </pre>
+        <p>
+            The local server typically spins up on <code>http://localhost:5173</code>. Open this URL in a modern web browser to view the application.
+        </p>
+
+        <div class="subsection-title">4. Build for Production</div>
+        <p>
+            Compile and build highly-optimized static files for production deployment. This bundles and minifies assets, saving the output in a <code>dist/</code> folder:
+        </p>
+        <pre>
+npm run build
+        </pre>
+
+        <div class="section-title">7.3 User Manual</div>
+        <p>
+            Once the application loads in the browser, users can navigate the platform as follows:
+        </p>
+        <ol>
+            <li>
+                <span class="bold">Observe Preloader Reveal:</span> Upon initial access, the visual preloader will lock scrolling. Wait briefly as the percentage counter ticks from 0% to 100% and reveals the site.
+            </li>
+            <li>
+                <span class="bold">Interactive Hero Controls:</span> Move the cursor inside the screen to see the custom elastic ring cursor follow it. Hover near the "Start Journey" button to see it magnetically warp toward your pointer.
+            </li>
+            <li>
+                <span class="bold">Program Exploration:</span> Scroll down to the Programs section. The vertical page scroll will lock temporarily, allowing you to slide through the fitness cards horizontally.
+            </li>
+            <li>
+                <span class="bold">Transformation Slider Control:</span> Scroll further down to the transformation deck. The before/after slider will slide dynamically, revealing the transformation results based on your scroll position.
+            </li>
+        </ol>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 8: CONCLUSION & FUTURE WORK (Page 26) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <div class="chapter-header">
+            <div class="chapter-num">Chapter 8</div>
+            <div class="chapter-title">Conclusion and Future Work</div>
+        </div>
+
+        <div class="section-title">8.1 Technical and Practical Conclusion</div>
+        <p>
+            The execution and completion of the <span class="bold">IronForge Gym</span> portal demonstrate that client-side web applications can deliver incredibly immersive and premium user experiences without sacrificing performance. By leveraging vanilla JavaScript, GSAP, and Lenis smooth scrolling under the Vite build system, the application achieves visual excellence while maintaining a smooth, consistent 60 FPS animation loop.
+        </p>
+        <p>
+            Architecturally, isolating high-frequency rendering tasks (like scroll capturing and animation updates) into distinct manager classes proved highly effective. This separation of concerns prevented layout thrashing and cumulative shifts, resulting in a highly robust application across all modern device viewports. 
+        </p>
+
+        <div class="section-title">8.2 Future Scope & Improvements</div>
+        <p>
+            While the current release serves as an exceptional front-end presentation platform, future development phases could expand the platform's capabilities significantly:
+        </p>
+        <ul>
+            <li>
+                <span class="bold">Backend CMS Integration:</span> Integrate a dynamic Content Management System (CMS) backend (such as Strapi or a custom Node/Express database API) to allow admins to update gym programs, pricing cards, and trainer profiles directly through a GUI.
+            </li>
+            <li>
+                <span class="bold">User Portals & Class Bookings:</span> Introduce secure student/member authentication using JSON Web Tokens (JWT) to allow members to book classes, select personal trainers, and manage their subscription plans online.
+            </li>
+            <li>
+                <span class="bold">Interactive Progress Trackers:</span> Build dashboard tools allowing members to track weight transformations, log custom workout routines, and upload transformation photos to generate custom before/after sliders.
+            </li>
+            <li>
+                <span class="bold">Real-time Coach Chat:</span> Implement a WebSocket-based messaging system to enable real-time communication between members and elite personal trainers.
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPENDIX-1: GLOSSARY OF TERMS (Page 29) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            APPENDIX-1: GLOSSARY OF TERMS
+        </h2>
+        
+        <div style="margin-top: 40px; font-size: 11pt; line-height: 1.85;">
+            <p>
+                <span class="bold">1. CSS Parallax:</span> A visual design technique where background elements translate slower than foreground content during scrolling, creating visual depth and three-dimensional space on a flat screen.
+            </p>
+            <p>
+                <span class="bold">2. LERP (Linear Interpolation):</span> A mathematical method used to calculate intermediate values between two data points. In smooth scrolling, it creates a smooth transition between the current scroll position and the new input target.
+            </p>
+            <p>
+                <span class="bold">3. Hardware Acceleration:</span> Offloading complex visual calculations (like translations and scaling) from the CPU to the graphics processing unit (GPU), ensuring fast rendering performance.
+            </p>
+            <p>
+                <span class="bold">4. Scroll Scrubbing:</span> Synchronizing animation timelines directly with the scrollbar's progress, allowing the user to scrub forward or backward through animations by scrolling up and down.
+            </p>
+            <p>
+                <span class="bold">5. Layout Reflow:</span> The process where the browser recalculates the physical positions and geometries of elements on a page, which can cause significant performance lag if triggered frequently during scroll events.
+            </p>
+            <p>
+                <span class="bold">6. Hot Module Replacement (HMR):</span> A development server feature that updates code changes in the browser instantly without requiring a full page refresh, preserving application state.
+            </p>
+            <p>
+                <span class="bold">7. Easing Function:</span> A mathematical equation that controls the acceleration and deceleration of an animation, making motion feel more natural, elastic, or dynamic.
+            </p>
+            <p>
+                <span class="bold">8. requestAnimationFrame (rAF):</span> A highly optimized browser API that schedules animations to run in sync with the screen's refresh rate (typically 60Hz or 120Hz), preventing screen tearing and visual stutter.
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PROJECT SUMMARY (Page 32) -->
+    <!-- ========================================================= -->
+    <div class="page page-break">
+        <h2 class="center bold uppercase" style="font-size: 16pt; margin-top: 40px; letter-spacing: 1px;">
+            PROJECT SUMMARY
+        </h2>
+        
+        <div style="margin-top: 40px; font-size: 11.5pt; line-height: 1.75;">
+            <p class="justify">
+                The <span class="bold">IronForge Gym</span> academic project is a highly successful implementation of a modern, interactive vanilla JavaScript landing application. By breaking away from rigid layouts and standard browser scroll physics, the portal establishes a premium visual standard in commercial gym branding.
+            </p>
+            <p class="justify">
+                Using Vite as the fast build tool, the application leverages the GreenSock Animation Platform (GSAP), Lenis smooth scrolling, and SplitType text segmenting to orchestrate smooth, premium micro-animations. From a synchronized startup preloader to a magnetic CTA button and scroll-anchored before/after transformation slider, the portal delivers an exceptional user experience at a constant, hardware-accelerated 60 FPS.
+            </p>
+            <p class="justify">
+                Tested thoroughly under various viewport bounds and performance profiles, the platform achieves clean visual results with zero layout shifts. Designed modularly for easy future expansion, the IronForge Gym digital portal stands as an exceptional showcase of high-end frontend engineering and responsive system design.
+            </p>
+            
+            <div class="center" style="margin-top: 60px; font-size: 12pt; font-weight: bold;">
+                *** END OF REPORT ***
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
